@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temperature Converter</title>
+</head>
+<body>
+    <h2>Temperature Converter</h2>
+
+    <input type="number" id="temp" placeholder="Enter temperature">
+    <select id="scale">
+        <option value="c-to-f">Celsius to Fahrenheit</option>
+        <option value="f-to-c">Fahrenheit to Celsius</option>
+    </select>
+
+    <button onclick="convertTemp()">Convert</button>
+
+    <p id="result"></p>
+
+    <script>
+        function convertTemp() {
+            let temp = parseFloat(document.getElementById("temp").value);
+            let scale = document.getElementById("scale").value;
+            let result;
+
+            if (scale === "c-to-f") {
+                result = (temp * 9/5) + 32;
+                document.getElementById("result").innerText =
+                    temp + "°C = " + result.toFixed(2) + "°F";
+            } else {
+                result = (temp - 32) * 5/9;
+                document.getElementById("result").innerText =
+                    temp + "°F = " + result.toFixed(2) + "°C";
+            }
+        }
+    </script>
+</body>
+</html>
